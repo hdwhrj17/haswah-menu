@@ -106,6 +106,15 @@ body{margin:0}
 <script>
 const APP_URL = 'https://app-haswah.vercel.app/';
 
+const FIREBASE_CONFIG = {
+  apiKey: 'AIzaSyCV34FlAZkDRy8meI9Ve_PzvUIl_ztr1kM',
+  authDomain: 'haswah.firebaseapp.com',
+  projectId: 'haswah',
+  storageBucket: 'haswah.firebasestorage.app',
+  messagingSenderId: '335381514851',
+  appId: '1:335381514851:web:b86eddde0e17fda13c4656'
+};
+
 const LOGO = 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201008%201024%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22bg%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22%23163A70%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%230B1D3D%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%221008%22%20height=%221024%22%20rx=%22220%22%20fill=%22url(%23bg)%22/%3E%3Cg%20transform=%22translate(131%20133)%20scale(0.74)%22%3E%3Cpath%20fill=%22%23FFFFFF%22%20fill-rule=%22evenodd%22%20d=%22M999,519C999,519%20977,524%20967,527C957,530%20951,533%20941,540C931,547%20916,561%20908,569C900,577%20901,576%20896,586C891,596%20883,608%20877,629C871,650%20868,690%20862,715C856,740%20851,759%20844,779C837,799%20829,816%20818,833C807,850%20792,869%20779,883C766,897%20756,905%20739,917C722,929%20698,943%20677,953C656,963%20639,970%20612,979C585,988%20516,1007%20516,1007C516,1007%20559,1015%20579,1018C599,1021%20612,1024%20636,1023C660,1022%20700,1017%20721,1014C742,1011%20746,1008%20760,1003C774,998%20794,988%20807,981C820,974%20829,967%20840,958C851,949%20860,941%20872,927C884,913%20899,892%20909,873C919,854%20928,832%20934,812C940,792%20944,776%20947,751C950,726%20948,686%20950,663C952,640%20953,628%20957,611C961,594%20966,574%20973,559C980,544%20999,519%20999,519Z%20M7,519C7,519%2018,531%2022,537C26,543%2028,545%2033,557C38,569%2045,589%2049,607C53,625%2055,640%2057,664C59,688%2057,727%2060,752C63,777%2066,792%2073,812C80,832%2089,856%2099,875C109,894%20124,913%20135,927C146,941%20156,949%20167,958C178,967%20188,974%20200,981C212,988%20225,994%20239,1000C253,1006%20264,1010%20286,1014C308,1018%20347,1022%20371,1023C395,1024%20408,1021%20428,1018C448,1015%20492,1006%20492,1006C492,1006%20431,991%20404,982C377,973%20355,965%20332,954C309,943%20286,929%20268,917C250,905%20237,893%20225,880C213,867%20204,856%20194,841C184,826%20174,806%20166,787C158,768%20154,755%20148,729C142,703%20138,657%20131,633C124,609%20114,594%20109,583C104,572%20105,575%2098,568C91,561%2076,547%2066,540C56,533%2050,530%2040,527C30,524%207,519%207,519Z%20M546,101C532,101%20512,100%20492,103C472,106%20451,111%20428,120C405,129%20372,147%20354,157C336,167%20329,173%20320,180C311,187%20309,188%20301,198C293,208%20279,227%20270,243C261,259%20255,272%20248,292C241,312%20233,336%20228,360C223,384%20219,406%20216,434C213,462%20211,496%20212,528C213,560%20217,596%20222,625C227,654%20236,682%20244,705C252,728%20262,747%20272,766C282,785%20294,803%20307,819C320,835%20337,850%20352,861C367,872%20382,879%20399,885C416,891%20432,894%20451,897C470,900%20485,901%20512,900C539,899%20592,894%20615,891C638,888%20640,886%20652,881C664,876%20676,869%20687,860C698,851%20708,841%20719,826C730,811%20742,792%20751,769C760,746%20770,714%20776,690C782,666%20784,645%20787,624C790,603%20791,584%20792,562C793,540%20793,517%20792,495C791,473%20791,459%20787,431C783,403%20775,357%20768,329C761,301%20755,285%20745,264C735,243%20722,220%20709,201C696,182%20676,162%20664,151C652,140%20649,139%20640,133C631,127%20619,121%20608,116C597,111%20583,108%20573,105C563,102%20560,101%20546,101Z%20M564,168C564,168%20521,212%20507,231C493,250%20486,268%20479,283C472,298%20470,311%20467,324C464,337%20462,338%20461,362C460,386%20459,449%20459,468C459,487%20452,471%20462,474C472,477%20512,484%20522,485C532,486%20524,498%20525,483C526,468%20525,418%20527,398C529,378%20531,374%20535,362C539,350%20544,337%20550,326C556,315%20566,302%20573,294C580,286%20584,282%20594,275C604,268%20620,258%20631,253C642,248%20659,244%20659,244C659,244%20643,262%20637,271C631,280%20628,288%20623,300C618,312%20614,328%20610,344C606,360%20603,377%20601,398C599,419%20598,448%20597,471C596,494%20595,504%20598,534C601,564%20611,618%20613,649C615,680%20613,704%20611,722C609,740%20607,746%20603,757C599,768%20594,781%20589,790C584,799%20578,806%20573,813C568,820%20566,823%20557,829C548,835%20530,846%20519,851C508,856%20502,856%20493,858C484,860%20469,861%20464,861C459,861%20462,859%20462,859C462,859%20472,853%20481,845C490,837%20505,820%20513,809C521,798%20523,792%20527,782C531,772%20534,760%20537,748C540,736%20541,723%20542,708C543,693%20544,683%20542,659C540,635%20536,582%20533,566C530,550%20538,562%20527,560C516,558%20464,551%20464,551C464,551%20465,627%20464,649C463,671%20461,672%20459,682C457,692%20454,699%20451,707C448,715%20443,723%20438,729C433,735%20430,740%20422,745C414,750%20399,758%20389,762C379,766%20361,767%20361,767C361,767%20379,745%20385,731C391,717%20394,699%20396,685C398,671%20398,684%20396,645C394,606%20383,498%20381,450C379,402%20384,380%20386,359C388,338%20391,334%20394,323C397,312%20402,300%20406,290C410,280%20414,274%20419,265C424,256%20430,248%20438,239C446,230%20455,221%20465,213C475,205%20486,198%20497,192C508,186%20523,180%20534,176C545,172%20564,168%20564,168Z%20M516,16C516,16%20574,31%20600,40C626,49%20652,58%20675,69C698,80%20721,94%20739,106C757,118%20769,129%20782,143C795,157%20808,173%20818,190C828,207%20837,224%20844,244C851,264%20856,283%20862,308C868,333%20871,372%20877,394C883,416%20893,430%20898,440C903,450%20902,448%20909,455C916,462%20931,476%20941,483C951,490%20957,492%20967,496C977,500%20999,504%20999,504C999,504%20980,478%20973,464C966,450%20963,438%20959,421C955,404%20952,385%20950,360C948,335%20950,297%20947,272C944,247%20940,231%20934,211C928,191%20919,169%20909,150C899,131%20884,110%20872,96C860,82%20851,74%20840,65C829,56%20819,49%20807,42C795,35%20781,28%20768,23C755,18%20743,14%20730,11C717,8%20708,6%20692,4C676,2%20651,0%20632,0C613,0%20597,2%20578,5C559,8%20516,16%20516,16Z%20M491,16C491,16%20448,8%20429,5C410,2%20397,0%20375,0C353,0%20318,4%20296,7C274,10%20259,16%20244,21C229,26%20217,32%20205,39C193,46%20182,53%20172,61C162,69%20153,76%20145,85C137,94%20130,102%20122,112C114,122%20107,131%2099,148C91,165%2078,194%2072,214C66,234%2062,247%2060,271C58,295%2059,335%2057,359C55,383%2053,398%2049,416C45,434%2040,451%2033,466C26,481%208,504%208,504C8,504%2030,500%2040,496C50,492%2059,487%2066,483C73,479%2074,479%2081,472C88,465%20101,454%20109,440C117,426%20125,413%20131,390C137,367%20140,328%20146,303C152,278%20156,261%20164,241C172,221%20182,201%20192,185C202,169%20211,157%20224,144C237,131%20250,119%20268,106C286,93%20311,79%20334,68C357,57%20381,49%20407,40C433,31%20491,16%20491,16Z%22/%3E%3C/g%3E%3C/svg%3E';
 
 const $ = i => document.getElementById(i);
@@ -129,7 +138,7 @@ const IC = {
 };
 const ic = (n, z) => `<svg class="ic" width="${z || 19}" height="${z || 19}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n] || ''}</svg>`;
 
-const LANDING_CONFIG = {
+let LANDING_CONFIG = {
   namaUsaha: 'Haswah',
   alamat: 'Kunjungi outlet kami via Google Maps di bawah ini',
   waToko: '6281313080924',
@@ -154,7 +163,7 @@ const LANDING_CONFIG = {
   }
 };
 
-const MENU_LIST = [
+let MENU_LIST = [
   { nama: 'Americano', kategori: 'Coffee Series', hargaJual: 10000, desc: 'Bold espresso with refreshing water.' },
   { nama: 'Americano Lemon', kategori: 'Coffee Series', hargaJual: 12000, desc: 'Americano with fresh lemon for a refreshing taste.' },
   { nama: 'Americano Honey', kategori: 'Coffee Series', hargaJual: 12000, desc: 'Smooth americano with natural honey finish.' },
@@ -323,14 +332,90 @@ const landingView = () => {
   </div>`;
 };
 
-const render = () => { $('root').innerHTML = landingView(); };
+const render = () => {
+  const active = document.activeElement;
+  const wasSearch = active && active.id === 'pub_q';
+  const pos = wasSearch ? active.selectionStart : null;
+  $('root').innerHTML = landingView();
+  if (wasSearch) {
+    const el = $('pub_q');
+    if (el) { el.focus(); if (pos !== null) el.setSelectionRange(pos, pos); }
+  }
+};
 window.A = {
   dark: () => { darkMode = !darkMode; $('app').classList.toggle('dark', darkMode); render(); },
   landCat: c => { landCat = c; render(); },
   landQ: v => { landQ = v; render(); const el = $('pub_q'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } }
 };
 
+const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents`;
+const fsVal = v => {
+  if (!v || typeof v !== 'object') return null;
+  if ('stringValue' in v) return v.stringValue;
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return Number(v.doubleValue);
+  if ('nullValue' in v) return null;
+  if ('mapValue' in v) return fsDoc(v.mapValue.fields);
+  if ('arrayValue' in v) return (v.arrayValue.values || []).map(fsVal);
+  return null;
+};
+const fsDoc = fields => {
+  const out = {};
+  if (!fields) return out;
+  for (const [k, v] of Object.entries(fields)) out[k] = fsVal(v);
+  return out;
+};
+const fsGet = async path => {
+  const sep = path.includes('?') ? '&' : '?';
+  const res = await fetch(`${FS_BASE}/${path}${sep}key=${encodeURIComponent(FIREBASE_CONFIG.apiKey)}`);
+  if (!res.ok) throw new Error(`Firestore ${res.status}`);
+  return res.json();
+};
+
+const syncFromFirestore = async () => {
+  const loadSettings = async () => {
+    const doc = await fsGet('settings/shop');
+    const d = fsDoc(doc.fields);
+    LANDING_CONFIG = {
+      ...LANDING_CONFIG,
+      ...(d.namaUsaha !== undefined ? { namaUsaha: d.namaUsaha } : {}),
+      ...(d.alamat !== undefined ? { alamat: d.alamat } : {}),
+      ...(d.waToko !== undefined ? { waToko: d.waToko } : {}),
+      ...(d.jamBuka !== undefined ? { jamBuka: d.jamBuka } : {}),
+      lp: { ...LANDING_CONFIG.lp, ...(d.lp && typeof d.lp === 'object' ? d.lp : {}) }
+    };
+    document.title = `${LANDING_CONFIG.namaUsaha || 'Haswah'} — Coffee & Non-Coffee Series`;
+  };
+
+  const loadProducts = async () => {
+    const items = [];
+    let token = '';
+    do {
+      const q = `products?pageSize=100${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`;
+      const res = await fsGet(q);
+      for (const doc of res.documents || []) {
+        const p = fsDoc(doc.fields);
+        if (p.aktif === false) continue;
+        items.push({
+          nama: p.nama || '',
+          kategori: p.kategori || 'Lainnya',
+          hargaJual: Number(p.hargaJual || 0),
+          desc: p.deskripsi || p.desc || '',
+          gambar: p.gambar || ''
+        });
+      }
+      token = res.nextPageToken || '';
+    } while (token);
+    if (items.length) MENU_LIST = items;
+  };
+
+  const results = await Promise.allSettled([loadSettings(), loadProducts()]);
+  if (results.some(r => r.status === 'fulfilled')) render();
+};
+
 render();
+syncFromFirestore();
 </script>
 </body>
 </html>
