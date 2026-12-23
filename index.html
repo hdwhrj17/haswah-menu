@@ -535,9 +535,17 @@ const fsGet = async path => {
   return res.json();
 };
 
+const CACHE_KEY = 'haswah_lp_cache_v1';
+try {
+  const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+  if (cached && cached.cfg) LANDING_CONFIG = { ...LANDING_CONFIG, ...cached.cfg, lp: { ...LANDING_CONFIG.lp, ...(cached.cfg.lp || {}) } };
+  if (cached && Array.isArray(cached.menu) && cached.menu.length) MENU_LIST = cached.menu;
+} catch {}
+
 const syncFromFirestore = async () => {
   const loadSettings = async () => {
-    const doc = await fsGet('settings/shop');
+    const mask = ['namaUsaha', 'alamat', 'waToko', 'jamBuka', 'lp'].map(f => `mask.fieldPaths=${f}`).join('&');
+    const doc = await fsGet(`settings/shop?${mask}`);
     const d = fsDoc(doc.fields);
     LANDING_CONFIG = {
       ...LANDING_CONFIG,
@@ -551,10 +559,11 @@ const syncFromFirestore = async () => {
   };
 
   const loadProducts = async () => {
+    const mask = ['nama', 'kategori', 'hargaJual', 'deskripsi', 'gambar', 'aktif'].map(f => `mask.fieldPaths=${f}`).join('&');
     const items = [];
     let token = '';
     do {
-      const q = `products?pageSize=100${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`;
+      const q = `products?pageSize=50&${mask}${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`;
       const res = await fsGet(q);
       for (const doc of res.documents || []) {
         const p = fsDoc(doc.fields);
@@ -573,7 +582,11 @@ const syncFromFirestore = async () => {
   };
 
   const results = await Promise.allSettled([loadSettings(), loadProducts()]);
-  if (results.some(r => r.status === 'fulfilled')) render();
+  results.forEach((r, i) => { if (r.status === 'rejected') console.warn('Haswah Firestore sync:', i ? 'products' : 'settings', r.reason); });
+  if (results.some(r => r.status === 'fulfilled')) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ cfg: LANDING_CONFIG, menu: MENU_LIST })); } catch {}
+    render();
+  }
 };
 
 render();
